@@ -1,0 +1,48 @@
+﻿# Environment dan rahasia
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Flutter dan Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+**/build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS dan editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary dan backup
+*.tmp
+*.bak
+*.swp
+
+# Private keys dan certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Artefak lama yang tidak digunakan
+/variables/
+/65
+/package.json
+/package-lock.json
+
+# File yang tidak dipublikasikan
+/database/02_seed_data.sql
+/backend/package.json.empty-backup
