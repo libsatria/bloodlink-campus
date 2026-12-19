@@ -3,7 +3,9 @@
    server.js - Entry point aplikasi backend BloodLink Campus
    ============================================================ */
 
-require('dotenv').config();
+require('dotenv').config({
+    override: process.env.NODE_ENV !== 'production'
+});
 
 const app = require('./app');
 const logger = require('./utils/logger');

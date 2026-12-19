@@ -4,6 +4,9 @@ const logger = require('../utils/logger');
 
 const isProduction = process.env.NODE_ENV === 'production';
 
+const dbHost = process.env.DB_HOST || 'localhost';
+const connectionHost = process.env.DB_CONNECT_HOST || dbHost;
+
 const requiredEnv = [
     'DB_HOST',
     'DB_PORT',
@@ -25,7 +28,7 @@ if (isProduction) {
 }
 
 const pool = mysql.createPool({
-    host: process.env.DB_HOST || 'localhost',
+    host: connectionHost,
     port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
@@ -33,7 +36,14 @@ const pool = mysql.createPool({
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
-    charset: 'utf8mb4'
+    charset: 'utf8mb4',
+    ssl: connectionHost !== 'localhost' &&
+         connectionHost !== '127.0.0.1'
+        ? {
+            minVersion: 'TLSv1.2',
+            servername: dbHost
+        }
+        : undefined
 });
 
 async function testConnection() {
@@ -45,11 +55,15 @@ async function testConnection() {
 
         logger.info('Database berhasil terhubung.');
         return true;
+
     } catch (err) {
         logger.error(
-            `Gagal terhubung ke database. Kode: ${err.code || 'UNKNOWN'}`
+            `Gagal terhubung ke database. Kode: ${err.code || 'UNKNOWN'}, Pesan: ${err.message}`,
+            err
         );
+
         return false;
+
     } finally {
         if (conn) {
             conn.release();
@@ -61,10 +75,13 @@ async function query(sql, params = []) {
     try {
         const [rows] = await pool.execute(sql, params);
         return rows;
+
     } catch (err) {
         logger.error(
-            `SQL Error. Kode: ${err.code || 'UNKNOWN'}`
+            `SQL Error. Kode: ${err.code || 'UNKNOWN'}, Pesan: ${err.message}`,
+            err
         );
+
         throw err;
     }
 }
