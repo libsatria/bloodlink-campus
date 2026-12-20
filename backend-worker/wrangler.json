@@ -1,6 +1,6 @@
 ﻿{
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "bloodlink-campus-api",
+  "name": "bloodlink-campus",
   "main": "worker.mjs",
   "compatibility_date": "2026-12-20",
   "compatibility_flags": [
