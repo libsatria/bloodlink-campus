@@ -1,4 +1,4 @@
-﻿# Environment dan rahasia
+# Environment dan rahasia
 .env
 .env.*
 !.env.example
@@ -46,3 +46,11 @@ Thumbs.db
 # File yang tidak dipublikasikan
 /database/02_seed_data.sql
 /backend/package.json.empty-backup
+
+# Cloudflare Worker secrets
+.dev.vars
+.dev.vars.*
+
+# Cloudflare Worker local files
+.wrangler/
+/package.json.empty-backup
